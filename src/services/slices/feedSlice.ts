@@ -1,11 +1,19 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getFeedsApi } from '@api';
-import { TOrder, TOrdersData } from '@utils-types';
+import { getFeedsApi, getOrderByNumberApi } from '@api';
+import { TOrder } from '@utils-types';
 
 export const getFeeds = createAsyncThunk('feed/getAll', async () => {
   const response = await getFeedsApi();
   return response;
 });
+
+export const getOrderByNumber = createAsyncThunk(
+  'feed/getOrderByNumber',
+  async (number: number) => {
+    const response = await getOrderByNumberApi(number);
+    return response;
+  }
+);
 
 type TFeedState = {
   orders: TOrder[];
@@ -13,6 +21,7 @@ type TFeedState = {
   totalToday: number;
   loading: boolean;
   error: string | null;
+  currentOrder: TOrder | null;
 };
 
 const initialState: TFeedState = {
@@ -20,7 +29,8 @@ const initialState: TFeedState = {
   total: 0,
   totalToday: 0,
   loading: false,
-  error: null
+  error: null,
+  currentOrder: null
 };
 
 const feedSlice = createSlice({
@@ -42,6 +52,18 @@ const feedSlice = createSlice({
       .addCase(getFeeds.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message || 'Failed to fetch feeds';
+      })
+      .addCase(getOrderByNumber.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getOrderByNumber.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentOrder = action.payload.orders[0]; 
+      })
+      .addCase(getOrderByNumber.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || 'Failed to fetch order';
       });
   }
 });
