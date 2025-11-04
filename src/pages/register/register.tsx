@@ -1,18 +1,47 @@
 import { FC, SyntheticEvent, useState } from 'react';
 import { RegisterUI } from '@ui-pages';
+import { useDispatch } from '../../services/store';
+import { registerUser } from '../../services/slices/userSlice'; // Импортируйте ваш action для регистрации
+import { useNavigate } from 'react-router-dom';
 
 export const Register: FC = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const [userName, setUserName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorText, setErrorText] = useState('');
 
-  const handleSubmit = (e: SyntheticEvent) => {
+  const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
+
+    if (!userName || !email || !password) {
+      setErrorText('Все поля обязательны для заполнения');
+      return;
+    }
+
+    if (password.length < 6) {
+      setErrorText('Пароль должен содержать не менее 6 символов');
+      return;
+    }
+
+    try {
+      setErrorText('');
+
+      await dispatch(
+        registerUser({ name: userName, email, password })
+      ).unwrap();
+
+      navigate('/');
+    } catch (error: any) {
+      setErrorText(error.message || 'Произошла ошибка при регистрации');
+    }
   };
 
   return (
     <RegisterUI
-      errorText=''
+      errorText={errorText}
       email={email}
       userName={userName}
       password={password}
