@@ -59,7 +59,7 @@ const feedSlice = createSlice({
       })
       .addCase(getOrderByNumber.fulfilled, (state, action) => {
         state.loading = false;
-        state.currentOrder = action.payload.orders[0]; 
+        state.currentOrder = action.payload.orders[0];
       })
       .addCase(getOrderByNumber.rejected, (state, action) => {
         state.loading = false;

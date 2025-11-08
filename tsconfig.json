@@ -15,8 +15,9 @@
     "isolatedModules": true,
     "noEmit": false,
     "jsx": "react-jsx",
-    "types": ["node", "jest"],
+    "types": ["node", "jest", "cypress"],
     "baseUrl": ".",
+
     "paths": {
       "@pages": ["src/pages"],
       "@components": ["src/components"],
