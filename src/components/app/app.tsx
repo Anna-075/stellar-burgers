@@ -64,7 +64,7 @@ const App: FC = () => {
         />
         <Route path='/ingredients/:id' element={<IngredientDetails />} />
         <Route path='/feed/:number' element={<OrderInfo />} />
-        { }
+        {}
         <Route path='/profile/orders/:number' element={<OrderInfo />} />
         <Route path='*' element={<NotFound404 />} />
       </Routes>
@@ -87,7 +87,7 @@ const App: FC = () => {
               </Modal>
             }
           />
-          { }
+          {}
           <Route
             path='/profile/orders/:number'
             element={
